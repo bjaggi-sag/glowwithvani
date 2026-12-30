@@ -15,7 +15,7 @@ const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:3005';
         await page.goto(base, { waitUntil: 'networkidle' });
         assert.equal(await page.locator('html').getAttribute('data-theme'), saved === 'light' ? 'light' : 'dark');
         assert.ok(await page.locator('svg.link-arrow-icon').count() > 0);
-        assert.equal(await page.locator('.studio-hero .link-arrow-icon').first().evaluate(el => getComputedStyle(el).width), '18px');
+        assert.equal(await page.locator('.hero .link-arrow-icon').first().evaluate(el => getComputedStyle(el).width), '18px');
         assert.equal(await page.locator('main').evaluate(el => /[↗→]/.test(el.textContent)), false);
         await context.close();
       }

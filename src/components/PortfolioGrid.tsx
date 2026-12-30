@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
 import Image from "next/image";
 import type { PortfolioCategory, PortfolioItem } from "@/data/portfolio";
 
@@ -13,14 +12,12 @@ export function PortfolioGrid({
   categories,
   preview = false,
   featuredItems,
-  allHref,
   hideFilters = false
 }: {
   items: PortfolioItem[];
   categories: FilterKey[];
   preview?: boolean;
   featuredItems?: PortfolioItem[];
-  allHref?: string;
   hideFilters?: boolean;
 }) {
   const [active, setActive] = useState<FilterKey>("All");
@@ -143,13 +140,6 @@ export function PortfolioGrid({
       {!hideFilters && <div className="filters" role="group" aria-label="Portfolio categories">
         {categories.map((category) => {
           const isActive = active === category;
-          if (category === "All" && allHref) {
-            return (
-              <Link key={category} href={allHref} className={`pill ${isActive ? "active" : ""}`}>
-                {category}
-              </Link>
-            );
-          }
 
           return (
             <button
@@ -176,7 +166,7 @@ export function PortfolioGrid({
                   height={1100}
                   quality={92}
                   sizes={preview ? "(max-width: 767px) 100vw, 50vw" : "(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 33vw"}
-                  priority={index < 2}
+                  priority={!preview && index < 2}
                   className="portfolio-image"
                   style={{ objectPosition: item.objectPosition ?? "center" }}
                 />

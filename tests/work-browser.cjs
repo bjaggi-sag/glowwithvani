@@ -34,8 +34,12 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:3005";
       "true",
     );
     assert.equal(await page.locator(".portfolio-card").count(), 0);
-    assert.equal(await page.locator(".project-card").count(), 1);
-    await page.locator(".project-card-link").click();
+    assert.equal(await page.locator(".project-card").count(), 2);
+    assert.match(
+      await page.locator(".project-card-link").first().getAttribute("href"),
+      /project=adiye-tesher/,
+    );
+    await page.locator('.project-card-link[href*="photo-hustinder"]').click();
     await page.locator("dialog[open]").waitFor();
     assert.match(page.url(), /project=photo-hustinder/);
     assert.equal(await page.locator("iframe").count(), 0);
@@ -179,17 +183,41 @@ const base = process.env.TEST_BASE_URL || "http://127.0.0.1:3005";
     assert.equal(await page.locator("#primary-navigation").isVisible(), true);
     await page.keyboard.press("Escape");
     assert.equal(await page.locator("#primary-navigation").isVisible(), false);
+    await page.getByRole("button", { name: "Next portrait" }).click();
+    assert.match(await page.locator(".slide-controls").innerText(), /02/);
+    await page.locator('.rate-list a[href*="bridal-trial"]').click();
+    await page.locator("[name=inquiryType]").waitFor();
+    assert.equal(
+      await page.locator("[name=inquiryType]").inputValue(),
+      "Bridal trial",
+    );
+    assert.equal(await page.locator("[name=organization]").count(), 0);
+    await page.locator("[name=inquiryType]").selectOption("Bridal makeup");
+    await page.locator("[name=partySize]").fill("4");
+    await page.locator("[name=readyBy]").fill("10:30");
+    await page.locator("[name=name]").fill("Test Bride");
+    await page.locator("[name=email]").fill("bride@example.com");
+    await page.getByRole("button", { name: "Send Inquiry" }).click();
+    const fallback = await page
+      .getByRole("link", { name: "Email Instead" })
+      .getAttribute("href");
+    assert.match(decodeURIComponent(fallback), /partySize: 4/);
+    assert.match(decodeURIComponent(fallback), /readyBy: 10:30/);
+    submitted = false;
     const previousTheme = await page.locator("html").getAttribute("data-theme");
     await page.getByRole("button", { name: "Toggle color theme" }).click();
     await page.reload({ waitUntil: "networkidle" });
-    assert.equal(await page.locator("html").getAttribute("data-theme"), previousTheme === "dark" ? "light" : "dark");
+    assert.equal(
+      await page.locator("html").getAttribute("data-theme"),
+      previousTheme === "dark" ? "light" : "dark",
+    );
     await page.goto(base + "/portfolio/?discipline=editorial", {
       waitUntil: "networkidle",
     });
     await page.getByRole("button", { name: "Open navigation menu" }).click();
     await page
       .getByRole("navigation", { name: "Primary", exact: true })
-      .getByRole("link", { name: "The Work", exact: true })
+      .getByRole("link", { name: "Portfolio", exact: true })
       .click();
     await page.waitForFunction(
       () => document.querySelectorAll(".portfolio-card").length === 28,

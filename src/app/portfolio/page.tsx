@@ -21,20 +21,17 @@ export default function PortfolioPage() {
       <div className="container">
         <header className="work-page-heading">
           <div>
-            <p className="section-kicker">The portfolio / Gurvani Kaur</p>
+            <p className="section-kicker">Gurvani Kaur</p>
             <h1>
-              The art of <em>transformation.</em>
+              Makeup <em>portfolio</em>
             </h1>
           </div>
           <div>
             <p className="section-copy">
-              Different stories. The same attention to detail. Find the work
-              that fits your vision, from an editorial close-up to a character
-              on screen.
+              Choose a category or search by look, artist or magazine.
             </p>
-            <Link href="/contact?type=production" className="text-link">
-              Have a brief? Let&apos;s talk{" "}
-              <ArrowIcon />
+            <Link href="/contact" className="text-link">
+              Check availability <ArrowIcon />
             </Link>
           </div>
         </header>

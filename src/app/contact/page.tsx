@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { SectionHeading } from "@/components/SectionHeading";
+import { Suspense } from "react";
 import { ContactForm } from "@/components/ContactForm";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Check availability",
   description:
     "Contact Toronto makeup artist Gurvani Kaur for film, music video, editorial, theatre, SFX, bridal, and event makeup. Share your production brief or booking details.",
   keywords: [
@@ -22,22 +23,28 @@ export default function ContactPage() {
   return (
     <main id="main-content" className="section">
       <div className="container contact-layout">
-        <div>
-          <SectionHeading
-            kicker="Contact"
-            title="Let's create something memorable."
-            copy="A creative brief, a character, or a special occasion. Tell Gurvani what you have in mind. Replies are typically sent within 24-48 hours."
-          />
+        <div className="contact-heading">
+          <p className="section-kicker">Booking inquiries</p>
+          <h1>
+            Check <em>availability</em>
+          </h1>
           <p className="section-copy">
-            Serving Toronto and the GTA. Editorial, film and video, theatre,
-            SFX, bridal, and event bookings. Production quotes are tailored to
-            your project.
+            Share your plans with Gurvani. She’ll email you about availability,
+            pricing and next steps, usually within 24 to 48 hours.
           </p>
           <p className="section-copy">
-            Available for destination weddings and open to worldwide travel.
+            Sending an inquiry doesn’t reserve your date.
           </p>
+          <div className="contact-links">
+            <WhatsAppLink />
+            <a href="mailto:glowwithvani@gmail.com" className="text-link">
+              glowwithvani@gmail.com
+            </a>
+          </div>
         </div>
-        <ContactForm />
+        <Suspense fallback={<p role="status">Loading inquiry form…</p>}>
+          <ContactForm />
+        </Suspense>
       </div>
     </main>
   );

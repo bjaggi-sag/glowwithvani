@@ -47,6 +47,13 @@ async function main() {
   rmSync(outputDir, { recursive: true, force: true });
   mkdirSync(outputDir, { recursive: true });
 
+  for (const logo of ['logo', 'logo-dark-transparent']) {
+    await sharp(path.join(publicDir, 'brand', logo + '.png'))
+      .resize({ width: 180, withoutEnlargement: true })
+      .webp({ quality: 92 })
+      .toFile(path.join(outputDir, logo + '.webp'));
+  }
+
   const entries = readPortfolioEntries();
 
   for (const entry of entries) {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Playfair_Display } from "next/font/google";
+import { Manrope, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import "./work.css";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -11,7 +11,9 @@ const sans = Manrope({
   display: "swap"
 });
 
-const serif = Playfair_Display({
+const serif = Cormorant_Garamond({
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
   variable: "--font-serif",
   subsets: ["latin"],
   display: "swap"

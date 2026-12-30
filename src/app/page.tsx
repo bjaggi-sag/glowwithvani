@@ -2,7 +2,7 @@ import { ArrowIcon } from "@/components/ArrowIcon";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { SectionHeading } from "@/components/SectionHeading";
+import { PortraitHero } from "@/components/PortraitHero";
 import { PortfolioGrid } from "@/components/PortfolioGrid";
 import { ServicesPricingSection } from "@/components/ServicesPricingSection";
 import { InstagramIcon } from "@/components/InstagramIcon";
@@ -15,12 +15,6 @@ import { services } from "@/data/services";
 import { Reveal } from "@/components/Reveal";
 import { getWorkProjects } from "@/data/projects";
 import { ProjectCard } from "@/components/ProjectCard";
-
-const processSteps = [
-  "Share your brief, date, location, and creative direction.",
-  "Discuss the look, scope of work, and a tailored quote.",
-  "Bring the vision to life, on set or on your special day.",
-];
 
 export const metadata: Metadata = {
   title: "Toronto Makeup Artist | Editorial, Film & Bridal",
@@ -50,236 +44,101 @@ export default function HomePage() {
   const portfolioCategories = getPortfolioCategoriesForItems(portfolioItems);
 
   const projects = getWorkProjects().filter((project) => project.featured);
-  const heroPhoto =
-    portfolioItems.find((photo) => photo.id === "editorial-4") ??
-    portfolioItems[0];
-
   return (
     <main id="main-content">
-      <section className="studio-hero container">
-        <div className="studio-hero-copy">
-          <p className="section-kicker">Gurvani Kaur / Toronto Makeup Artist</p>
-          <h1>
-            Makeup with
-            <br />a <em>point of view.</em>
-          </h1>
-          <p className="studio-hero-description">
-            From the subtle to the extraordinary. Considered makeup artistry for
-            fashion, film, character, and life&apos;s defining moments.
-          </p>
-          <div className="hero-actions">
-            <Link href="/portfolio" className="button button-solid">
-              Explore the work <ArrowIcon />
-            </Link>
-            <Link href="/contact" className="text-link">
-              Let&apos;s collaborate <ArrowIcon direction="right" />
-            </Link>
-          </div>
-          <div className="studio-signature">
-            <span>GlowWithVani</span>
-            <p>Beauty. Character. Possibility.</p>
-          </div>
+      <PortraitHero />
+      <div className="press">
+        <div className="container press-inner">
+          <p className="section-kicker">As seen in</p>
+          <Link href="/portfolio?project=goji-beauty-editorial">GOJI</Link>
+          <Link href="/portfolio?project=gezno-coffee-and-contracts">
+            GEZNO
+          </Link>
+          <Link href="/portfolio?project=out-and-out-the-new-era">
+            OUT-AND-OUT
+          </Link>
         </div>
-        {heroPhoto && (
-          <figure className="studio-hero-image">
-            <Image
-              src={heroPhoto.image}
-              alt={heroPhoto.alt}
-              width={1000}
-              height={1250}
-              priority
-              sizes="(max-width: 767px) 100vw, 50vw"
-              style={{
-                objectPosition: heroPhoto.objectPosition ?? "center 24%",
-              }}
-            />
-            <figcaption>
-              <span>Selected artistry</span>
-              <span>Editorial / Beauty</span>
-            </figcaption>
-          </figure>
-        )}
-      </section>
-      <nav
-        className="discipline-index container"
-        aria-label="Explore makeup disciplines"
-      >
-        <Link href="/portfolio?discipline=editorial">
-          <span>Editorial & fashion</span>
-          <ArrowIcon />
-        </Link>
-        <Link href="/portfolio?discipline=screen">
-          <span>Film & video</span>
-          <ArrowIcon />
-        </Link>
-        <Link href="/portfolio?discipline=character">
-          <span>Theatre & SFX</span>
-          <ArrowIcon />
-        </Link>
-        <Link href="/portfolio?discipline=beauty">
-          <span>Bridal & beauty</span>
-          <ArrowIcon />
-        </Link>
-      </nav>
-
-      <section className="section" id="portfolio-preview">
-        <div className="container selected-work">
-          <SectionHeading
-            kicker="Selected work"
-            title="One artist. Many expressions."
-            copy="Beauty with intention, characters with a story. Explore a selection across Gurvani’s practice, or find the work that speaks to your brief."
-          />
-          <PortfolioGrid
-            items={portfolioItems}
-            categories={portfolioCategories}
-            preview
-            featuredItems={featuredPortfolioItems}
-            allHref="/portfolio"
-          />
-          <div className="section-cta">
-            <Link href="/portfolio" className="button secondary">
-              Explore Full Portfolio
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section screen-print-section" id="screen-print">
-        <div className="container screen-print-layout">
-          <div className="screen-print-intro">
-            <SectionHeading
-              kicker="Beyond the still"
-              title="On screen. In print."
-              copy="A closer look at the projects behind the artistry. Discover released videos, published stories, and Gurvani's role in each."
-            />
-            <Link href="/portfolio?format=video" className="text-link">
-              Explore videos <ArrowIcon />
-            </Link>
-            <Link href="/portfolio?format=publication" className="text-link">
-              Published editorials <ArrowIcon />
-            </Link>
-          </div>
-          <div className="homepage-video-grid">
-            {projects.some((project) => project.format === "video") ? (
-              projects
-                .filter((project) => project.format === "video")
-                .map((project) => (
-                  <ProjectCard key={project.slug} project={project} />
-                ))
-            ) : (
-              <p className="section-copy">
-                Project stories will be shared here as approved work becomes
-                available.
-              </p>
-            )}
-          </div>
-        </div>
-        <div className="container publication-feature-grid">
-          {projects
-            .filter((project) => project.format === "publication")
-            .map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-        </div>
-      </section>
-
-      <section className="section" id="productions">
-        <div className="container production-note">
-          <p className="section-kicker">For creative teams & productions</p>
-          <h2>
-            A shared vision.
-            <br />
-            <em>A considered finish.</em>
-          </h2>
-          <div>
-            <p className="section-copy">
-              Casting a creative team for a shoot, music video, film, or stage
-              production? Find relevant work by discipline, then share your
-              concept, schedule, and makeup requirements.
-            </p>
-            <Link
-              href="/contact?type=production"
-              className="button button-solid"
-            >
-              Send a project brief <ArrowIcon />
-            </Link>
-            <p className="production-smallprint">
-              Project-specific quotes / Toronto & GTA
-            </p>
-          </div>
-        </div>
-      </section>
+      </div>
 
       <ServicesPricingSection />
 
-      <section className="section" id="about">
-        <Reveal className="container split card about-card">
-          <div>
-            <SectionHeading
-              kicker="Meet the artist"
-              title="Artistry without a single definition."
-              copy="Every look begins with skin prep, tone balance, and feature-forward detailing so you feel refined in person and on camera."
-            />
-          </div>
-          <div>
-            <p className="section-kicker">Gurvani Kaur / GlowWithVani</p>
-            <ul className="clean-list">
-              <li>
-                Makeup for editorial, film and video, theatre, SFX, bridal, and
-                events
-              </li>
-              <li>Based in Toronto, working across the GTA</li>
-              <li>Open to travel worldwide for destination weddings</li>
-            </ul>
-            <div className="founder-block">
-              <Image
-                src="/brand/gurvani.png"
-                alt="Gurvani Kaur, founder of GlowWithVani"
-                width={180}
-                height={180}
-                className="founder-photo"
-              />
-              <div>
-                <p className="founder-name">Gurvani Kaur</p>
-                <p className="founder-role">Founder, GlowWithVani</p>
-              </div>
-            </div>
-          </div>
-        </Reveal>
+      <section id="portfolio-preview" className="container section">
+        <div className="section-header">
+          <h2>
+            Selected <em>work</em>
+          </h2>
+          <Link href="/portfolio" className="text-link">
+            Full portfolio <ArrowIcon />
+          </Link>
+        </div>
+        <PortfolioGrid
+          items={portfolioItems}
+          categories={portfolioCategories}
+          preview
+          featuredItems={featuredPortfolioItems}
+        />
       </section>
 
-      <section className="section">
-        <Reveal className="container">
-          <SectionHeading
-            kicker="How It Works"
-            title="From your vision to the final look"
-          />
-          <ol className="steps">
-            {processSteps.map((step) => (
-              <li key={step} className="card">
-                {step}
-              </li>
-            ))}
-          </ol>
-        </Reveal>
+      <section id="screen-print" className="section screen-print-section">
+        <div className="container">
+          <div className="section-header" id="productions">
+            <h2>
+              Screen <em>&amp; print</em>
+            </h2>
+            <Link href="/contact?type=production" className="text-link">
+              Production inquiries <ArrowIcon />
+            </Link>
+          </div>
+          <div className="homepage-video-grid">
+            {projects
+              .filter((p) => p.format === "video")
+              .map((project) => (
+                <ProjectCard key={project.slug} project={project} />
+              ))}
+          </div>
+          <div className="publication-feature-grid">
+            {projects
+              .filter((p) => p.format === "publication")
+              .map((project) => (
+                <ProjectCard key={project.slug} project={project} />
+              ))}
+          </div>
+        </div>
       </section>
 
-      <section className="section instagram">
-        <Reveal className="container card instagram-card">
-          <SectionHeading
-            kicker="Instagram"
-            title="The work, in the making."
-            copy="Fresh looks, behind-the-scenes moments, and client transformations."
-          />
-          <a
-            href="https://instagram.com/GlowWithVanii"
-            target="_blank"
-            rel="noreferrer"
-            className="button instagram-button-link"
-          >
-            <InstagramIcon className="instagram-icon" />
-            <span>Visit GlowWithVanii</span>
-          </a>
+      <section id="about" className="container section split artist">
+        <Image
+          src="/brand/gurvani.png"
+          alt="Gurvani Kaur, makeup artist behind GlowWithVani"
+          width={660}
+          height={660}
+        />
+        <Reveal>
+          <p className="section-kicker">Behind GlowWithVani</p>
+          <h2>
+            Hi, I’m <em>Gurvani.</em>
+          </h2>
+          <p className="section-copy">
+            I’m a makeup artist based in Toronto. My work takes me from wedding
+            mornings to magazine shoots, music videos and theatre.
+          </p>
+          <p className="section-copy">
+            For a wedding, I like to start with what you wear every day. Tell me
+            what you love, what you usually skip and what you’re excited to try.
+          </p>
+          <div className="actions">
+            <Link href="/contact" className="button button-solid">
+              Get in touch <ArrowIcon />
+            </Link>
+            <a
+              href="https://instagram.com/GlowWithVanii"
+              target="_blank"
+              rel="noreferrer"
+              className="text-link"
+            >
+              <InstagramIcon className="instagram-icon" /> Instagram
+            </a>
+          </div>
         </Reveal>
       </section>
 

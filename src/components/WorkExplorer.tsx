@@ -173,7 +173,7 @@ export function WorkExplorer({
           {total} {total === 1 ? "result" : "results"}
           {filters.discipline !== "all"
             ? ` / ${disciplines.find((d) => d.id === filters.discipline)?.label}`
-            : " / Explore the range"}
+            : ""}
         </p>
         {(filters.discipline !== "all" ||
           filters.format !== "all" ||
